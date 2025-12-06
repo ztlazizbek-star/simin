@@ -1,0 +1,1043 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: white;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 80px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Reduced horizontal padding to position buttons closer to corners */
+  padding: 16px 8px;
+  background-color: white;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 16px;
+}
+
+.close-btn,
+.trash-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover,
+.trash-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  flex: 1;
+  text-align: center;
+}
+
+/* Cart Summary */
+.cart-summary {
+  padding: 16px 20px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Cart Items */
+.cart-items {
+  padding: 0 20px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.item-image {
+  flex-shrink: 0;
+}
+
+.food-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  /* Changed from cover to contain to show full product photo */
+  object-fit: contain;
+}
+
+.item-details {
+  flex: 1;
+}
+
+/* Добавлен жирный шрифт для названий и цен товаров в корзине */
+.item-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.item-description {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.item-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.item-price {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: white;
+  border-radius: 6px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.qty-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.quantity {
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Updated Delivery Info Banner to be sticky at top with pin icon */
+.delivery-info-banner {
+  position: sticky;
+  top: 62px; /* Below header */
+  margin: 0;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 107, 53, 0.15);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 90;
+  transition: all 0.3s ease;
+  animation: slideDown 0.4s ease-out;
+}
+
+.delivery-info-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 3px 10px rgba(255, 107, 53, 0.25);
+}
+
+.delivery-info-icon svg {
+  animation: pinPulse 2s ease-in-out infinite;
+}
+
+.delivery-info-text {
+  flex: 1;
+}
+
+.delivery-info-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 3px;
+  letter-spacing: -0.2px;
+}
+
+.delivery-info-description {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pinPulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.05) rotate(2deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .delivery-info-banner {
+    top: 56px;
+    padding: 12px 16px;
+  }
+
+  .delivery-info-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .delivery-info-title {
+    font-size: 14px;
+  }
+
+  .delivery-info-description {
+    font-size: 13px;
+  }
+}
+
+/* Add to Order Section */
+.add-to-order {
+  width: 100%;
+}
+
+.section-title {
+  padding-inline: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.suggestions {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  gap: 16px;
+  padding-inline: 20px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+
+.suggestions::-webkit-scrollbar {
+  display: none;
+}
+
+.suggestion-item {
+  display: inline-flex;
+  flex: 0 0 140px;
+  flex-direction: column;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+  padding-top: 60px;
+  margin-top: 60px;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid #f0f0f0;
+  scroll-snap-align: start;
+}
+
+.suggestion-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.suggestion-image {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  /* изменено с cover на contain для полного отображения фото товара */
+  object-fit: contain;
+}
+
+.suggestion-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.suggestion-description {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.suggestion-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Promo Code Button */
+.promo-btn {
+  width: calc(100% - 40px);
+  margin: 0 20px 16px;
+  padding: 16px;
+  background: none;
+  border: 2px dashed #ff6b35;
+  border-radius: 12px;
+  color: #ff6b35;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.promo-btn:hover {
+  background-color: #fff5f2;
+}
+
+/* Checkout Button */
+.checkout-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 440px;
+  padding: 18px;
+  background-color: #ff6b35;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.checkout-btn:hover {
+  background-color: #e55a2b;
+}
+
+/* Checkout Modal */
+#checkout-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+  padding: 20px;
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 28px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease-out;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-content h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-align: center;
+  color: #333;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  background: white;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  min-height: 52px;
+  transition: all 0.2s ease;
+}
+
+.input-group:focus-within {
+  border-color: #ff6b35;
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+.phone-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.phone-flag {
+  width: 24px;
+  height: 16px;
+}
+
+.phone-code {
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input-icon {
+  color: #666;
+  flex-shrink: 0;
+}
+
+#checkout-modal input,
+#checkout-modal select,
+#checkout-modal textarea,
+#custom-alert input {
+  flex: 1;
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  outline: none;
+  min-height: 24px;
+}
+
+#checkout-modal input::placeholder,
+#checkout-modal textarea::placeholder,
+#custom-alert input::placeholder {
+  color: #999;
+}
+
+#checkout-modal select {
+  appearance: none;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%23666" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>')
+    no-repeat right 8px center;
+}
+
+#checkout-modal textarea {
+  resize: vertical;
+  min-height: 70px;
+  padding: 4px 0;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.cancel-btn,
+.submit-btn,
+.alert-actions button {
+  flex: 1;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 52px;
+  border: none;
+}
+
+.cancel-btn,
+.alert-actions button:first-child {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.cancel-btn:hover,
+.alert-actions button:first-child:hover {
+  background: #e8e8e8;
+  transform: translateY(-1px);
+}
+
+.submit-btn,
+.alert-actions button:last-child {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.submit-btn:hover,
+.alert-actions button:last-child:hover {
+  background: linear-gradient(135deg, #e55a2b 0%, #ff7b47 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
+}
+
+/* Custom Alert */
+#custom-alert {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.alert-box {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 300px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease-out;
+}
+
+.alert-box h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.alert-box p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+.alert-box button {
+  width: 100%;
+  padding: 12px;
+  background: #ff6b35;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.alert-box button:hover {
+  background: #e55a2b;
+}
+
+.alert-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Success Modal Styles */
+.success-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1002;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.success-modal-content {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  animation: successSlideUp 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.success-icon-container {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+}
+
+.success-icon-circle {
+  stroke: #4caf50;
+  stroke-width: 2;
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: strokeCircle 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.success-icon-check {
+  stroke: #4caf50;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: strokeCheck 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+}
+
+.success-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.success-message {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 32px;
+}
+
+.success-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.success-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.success-btn:active {
+  transform: translateY(0);
+}
+
+/* Loading Overlay and Spinner Styles */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  border-radius: 16px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #ff6b35;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-spinner p {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Notification Styles */
+.notification {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  z-index: 10000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  max-width: 85%;
+  min-width: 280px;
+  pointer-events: none;
+}
+
+.notification.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.notification.success {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.95) 0%, rgba(69, 160, 73, 0.95) 100%);
+  color: white;
+}
+
+.notification.error {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.95) 0%, rgba(229, 57, 53, 0.95) 100%);
+  color: white;
+}
+
+.notification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  animation: iconPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.notification-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.notification-text {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  flex: 1;
+}
+
+/* Animations */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes successSlideUp {
+  from {
+    transform: translateY(50px) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes strokeCircle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes strokeCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes iconPop {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUpMobile {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .app {
+    max-width: 100%;
+  }
+
+  .checkout-btn {
+    width: calc(100% - 20px);
+    left: 10px;
+    transform: none;
+  }
+
+  .promo-btn {
+    width: calc(100% - 20px);
+    margin: 0 10px 16px;
+  }
+
+  .header {
+    padding: 12px 16px;
+  }
+
+  .cart-summary,
+  .cart-items,
+  .add-to-order {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .suggestions {
+    gap: 12px;
+    padding: 0 16px 12px 16px;
+  }
+
+  .suggestion-item {
+    flex: 0 0 120px;
+  }
+
+  /* Improved mobile styles for checkout modal */
+  #checkout-modal {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .modal-content {
+    max-height: 92vh;
+    padding: 20px 16px;
+    border-radius: 20px 20px 0 0;
+    animation: slideUpMobile 0.3s ease-out;
+  }
+
+  .modal-content h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .input-group {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    min-height: 44px;
+  }
+
+  .input-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  #checkout-modal input,
+  #checkout-modal select,
+  #checkout-modal textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  #checkout-modal textarea {
+    min-height: 60px;
+  }
+
+  .form-actions {
+    margin-top: 16px;
+    gap: 10px;
+  }
+
+  .cancel-btn,
+  .submit-btn {
+    padding: 12px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+
+  .phone-flag {
+    width: 20px;
+    height: 14px;
+  }
+
+  .phone-code {
+    font-size: 14px;
+  }
+
+  /* Success modal mobile optimization */
+  .success-modal-content {
+    padding: 32px 24px;
+    width: 92%;
+  }
+
+  .success-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .success-title {
+    font-size: 20px;
+  }
+
+  .success-message {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .success-btn {
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  /* Alert box mobile optimization */
+  .alert-box {
+    width: 92%;
+    padding: 24px 20px;
+  }
+
+  .alert-box h3 {
+    font-size: 16px;
+  }
+
+  .alert-box p {
+    font-size: 14px;
+  }
+
+  /* Notification mobile optimization */
+  .notification {
+    top: 60px;
+    max-width: 95%;
+    min-width: 85%;
+    padding: 16px 20px;
+  }
+
+  .notification-text {
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+/* Extra small screens optimization */
+@media (max-width: 360px) {
+  .modal-content {
+    padding: 16px 12px;
+  }
+
+  .modal-content h2 {
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+
+  .input-group {
+    padding: 8px 10px;
+    gap: 10px;
+    min-height: 42px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cancel-btn,
+  .submit-btn {
+    width: 100%;
+  }
+
+  .success-modal-content {
+    padding: 24px 16px;
+  }
+
+  .success-title {
+    font-size: 18px;
+  }
+
+  .success-message {
+    font-size: 13px;
+  }
+}
